@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chart the Stock Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="masthead">
+  <p class="masthead__eyebrow">EST. TODAY &middot; LIVE EDITION</p>
+  <h1 class="masthead__title">Chart the Stock Market</h1>
+  <p class="masthead__tag">Add a symbol, watch its trend line, and see it update the moment anyone else changes the board.</p>
+  <p class="masthead__status" id="conn-status">connecting&hellip;</p>
+</header>
+
+<div class="tape" aria-label="Live ticker">
+  <div class="tape__row" id="tape-row">
+    <span class="tape__empty">Add a symbol below to start the tape&hellip;</span>
+  </div>
+</div>
+
+<main>
+  <form id="add-form" class="add-form">
+    <label for="symbol-input" class="add-form__label">Stock symbol</label>
+    <div class="add-form__row">
+      <input id="symbol-input" name="symbol" placeholder="e.g. AAPL" maxlength="6" autocomplete="off" />
+      <button type="submit" class="btn btn--ink">Add to board</button>
+    </div>
+    <p id="add-status" class="add-form__status" aria-live="polite"></p>
+  </form>
+
+  <section class="board">
+    <div class="board__chart">
+      <svg id="chart" viewBox="0 0 800 420" preserveAspectRatio="none" role="img" aria-label="Stock trend chart">
+        <g id="chart-grid"></g>
+        <g id="chart-lines"></g>
+      </svg>
+      <p class="board__hint">Lines show % change since each stock was added, so different price ranges stay comparable.</p>
+    </div>
+
+    <ul id="legend" class="legend">
+      <li class="legend__empty">No stocks on the board yet.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>Prices come from <a href="https://www.alphavantage.co/" target="_blank" rel="noopener">Alpha Vantage</a> when the server has an API key configured; otherwise a simulated price feed is used so the board still runs live. Every add, remove, and price tick is pushed to all connected viewers over a WebSocket.</p>
+</footer>
+
+<template id="legend-item-template">
+  <li class="legend__item">
+    <span class="legend__swatch"></span>
+    <span class="legend__symbol"></span>
+    <span class="legend__price"></span>
+    <span class="legend__change"></span>
+    <button class="legend__remove" type="button" title="Remove from board">&times;</button>
+  </li>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
